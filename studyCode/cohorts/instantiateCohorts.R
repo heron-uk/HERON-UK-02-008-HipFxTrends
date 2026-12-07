@@ -13,19 +13,46 @@ cdm$procedures  <- conceptCohort(cdm = cdm,
                              name = "procedures",
                              exit = "event_start_date")
 
-
-#
 # hemi
 cdm$hemi <- cdm$procedures |>
-  subsetCohorts(name = "hemi")
-
-
-cdm$hemi <- cdm$procedures |>
-  requireIsFirstEntry() |>
+  subsetCohorts(name = "hemi",
+                cohortId = contains("hemi")) |>
   requireCohortIntersect(targetCohortTable = "hip_fx",
-                         window = c(-3, 0)) |>
-  requirePriorObservation(365) |>
-  requireAge(c(18, Inf))
+                         cohortId = "hip_fx_neck_of_femur",
+                         window = c(-3, 0),
+                         name = "hemi") |>
+  requirePriorObservation(365,
+                          name = "hemi") |>
+  requireAge(c(18, Inf),
+             name = "hemi")
+
+# hip replacement
+cdm$hip_replacement <- cdm$procedures |>
+  subsetCohorts(cohortId = contains("hip_replacement"),
+                name = "hip_replacement") |>
+  requireCohortIntersect(targetCohortTable = "hip_fx",
+                         cohortId = "hip_fx_neck_of_femur",
+                         window = c(-3, 0),
+                         name = "hip_replacement") |>
+  requirePriorObservation(365,
+                          name = "hip_replacement") |>
+  requireAge(c(18, Inf),
+             name = "hip_replacement")
+
+# fixation
+cdm$fixation <- cdm$procedures |>
+  subsetCohorts(cohortId = contains("fixation"),
+                name = "fixation") |>
+  requireCohortIntersect(targetCohortTable = "hip_fx",
+                         cohortId = "hip_fx_pertrochanteric_fracture",
+                         window = c(-3, 0),
+                         name = "fixation") |>
+  requirePriorObservation(365,
+                          name = "fixation") |>
+  requireAge(c(18, Inf),
+             name = "fixation")
+
+
 
 
 
