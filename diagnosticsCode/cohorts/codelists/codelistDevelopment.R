@@ -64,8 +64,7 @@ fixation_nail_codes <- c(cdm$concept |>
   unique()
 
 # export codelists
-list(hip_fx = hip_fx_codes,
-     hip_fx_neck_of_femur = hip_fx_neck_of_femur_codes,
+list(hip_fx_neck_of_femur = hip_fx_neck_of_femur_codes,
      hip_fx_pertrochanteric_fracture = hip_fx_pertrochanteric_fracture_codes,
      hemi = hemi_codes,
      hemi_cemented = hemi_cemented_codes,
