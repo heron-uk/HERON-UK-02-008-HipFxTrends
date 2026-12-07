@@ -1,8 +1,6 @@
 
 # hip fx
 # overall, intracapsular,
-hip_fx_codes <- CodelistGenerator::getDescendants(cdm, 433856) |>
-  pull(concept_id)
 hip_fx_neck_of_femur_codes <- 433856
 hip_fx_pertrochanteric_fracture_codes <- 4015503
 

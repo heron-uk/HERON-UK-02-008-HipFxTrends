@@ -3,16 +3,24 @@ codes <- importCodelist(here::here("..", "diagnosticsCode", "cohorts", "codelist
 
 # hip fx -----
 cdm$hip_fx  <- conceptCohort(cdm = cdm,
-                             conceptSet = codes["hip_fx"],
+                             conceptSet = codes[stringr::str_detect(names(codes), "hip_fx")],
                              name = "hip_fx",
                              exit = "event_start_date")
 
-# hemi ----
-cdm$hemi <- conceptCohort(cdm = cdm,
-                          conceptSet = codes["hemi"],
-                          name = "hemi",
-                          exit = "event_start_date")
-cdm$hemi <- cdm$hemi |>
+# procedures ----
+cdm$procedures  <- conceptCohort(cdm = cdm,
+                             conceptSet = codes[stringr::str_detect(names(codes), "hemi|hip_replacement|fixation")],
+                             name = "procedures",
+                             exit = "event_start_date")
+
+
+#
+# hemi
+cdm$hemi <- cdm$procedures |>
+  subsetCohorts(name = "hemi")
+
+
+cdm$hemi <- cdm$procedures |>
   requireIsFirstEntry() |>
   requireCohortIntersect(targetCohortTable = "hip_fx",
                          window = c(-3, 0)) |>
@@ -20,7 +28,8 @@ cdm$hemi <- cdm$hemi |>
   requireAge(c(18, Inf))
 
 
-# stroke -----
+
+# complications -----
 cdm$stroke  <- conceptCohort(cdm = cdm,
                              conceptSet = codes[stringr::str_detect(names(codes), "stroke")],
                              name = "stroke",
