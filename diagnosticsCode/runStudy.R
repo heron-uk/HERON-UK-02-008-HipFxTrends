@@ -7,34 +7,13 @@ if(!dir.exists(resultsFolder)){
 createLogFile(logFile = tempfile(pattern = "log_{date}_{time}"))
 logMessage("LOG CREATED")
 
-
 # cohorts ----
-if("hip" %in% procedures_to_run){
-  logMessage("GETTING HIP COHORTS")
-  source(here("hip", "cohorts", "instantiateCohorts.R"))
-}
-if("lens" %in% procedures_to_run){
-  logMessage("GETTING LENS COHORTS")
-  source(here("lens", "cohorts", "instantiateCohorts.R"))
-}
-if("pacemaker" %in% procedures_to_run){
-  logMessage("GETTING PACEMAKER COHORTS")
-  source(here("pacemaker", "cohorts", "instantiateCohorts.R"))
-}
-
-logMessage("COMBINE INTO SINGLE COHORT TABLE")
-cdm <- do.call(
-  what = bind,
-  args = c(
-    lapply(procedures_to_run, function(x) cdm[[x]]),
-    list(name = "study_cohorts")
-  )
-)
+logMessage("Creating cohorts")
+source(here("hip", "cohorts", "instantiateCohorts.R"))
 
 # run ----
 logMessage("Running PhenotypeDiagnostics")
-diagnostics <- phenotypeDiagnostics(cdm$study_cohorts,
-                                    cohortDiagnostics = list(compareCohorts = TRUE))
+diagnostics <- phenotypeDiagnostics(cdm$study_cohorts)
 
 exportSummarisedResult(diagnostics,
                        minCellCount = minCellCount,
