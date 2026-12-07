@@ -5,7 +5,6 @@ hip_fx_codes <- CodelistGenerator::getDescendants(cdm, 433856) |>
   pull(concept_id)
 hip_fx_neck_of_femur_codes <- 433856
 hip_fx_pertrochanteric_fracture_codes <- 4015503
-subtrochanteric_fracture_of_femur_codes <- 4135748
 
 # procedure codes
 hemi_codes <- c(4290407, # maps from W46.1 (Primary prosthetic replacement of head of femur using cement)
@@ -54,7 +53,6 @@ cdm$concept |> filter(concept_code == "W19.4")
 list(hip_fx = hip_fx_codes,
      hip_fx_neck_of_femur = hip_fx_neck_of_femur_codes,
      hip_fx_pertrochanteric_fracture = hip_fx_pertrochanteric_fracture_codes,
-     subtrochanteric_fracture_of_femur = subtrochanteric_fracture_of_femur_codes,
      hemi = hemi_codes,
      hemi_cemented = hemi_cemented_codes,
      hemi_uncemented = hemi_uncemented_codes,
