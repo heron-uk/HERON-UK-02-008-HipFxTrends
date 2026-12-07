@@ -3,6 +3,7 @@
 # overall, intracapsular,
 hip_fx_neck_of_femur_codes <- 433856
 hip_fx_pertrochanteric_fracture_codes <- 4015503
+hip_fx_codes <- c(433856, 4015503)
 
 # procedure codes
 hemi_codes <- c(4290407, # maps from W46.1 (Primary prosthetic replacement of head of femur using cement)
@@ -64,7 +65,8 @@ fixation_nail_codes <- c(cdm$concept |>
   unique()
 
 # export codelists
-list(hip_fx_neck_of_femur = hip_fx_neck_of_femur_codes,
+list(hip_fx = hip_fx_codes,
+     hip_fx_neck_of_femur = hip_fx_neck_of_femur_codes,
      hip_fx_pertrochanteric_fracture = hip_fx_pertrochanteric_fracture_codes,
      hemi = hemi_codes,
      hemi_cemented = hemi_cemented_codes,
