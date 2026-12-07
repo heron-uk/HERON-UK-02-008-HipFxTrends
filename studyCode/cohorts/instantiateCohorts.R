@@ -1,5 +1,5 @@
 
-codes <- importCodelist(here::here("codelist"))
+codes <- importCodelist(here::here("..", "diagnosticsCode", "cohorts", "codelists"))
 
 # hip fx -----
 cdm$hip_fx  <- conceptCohort(cdm = cdm,
