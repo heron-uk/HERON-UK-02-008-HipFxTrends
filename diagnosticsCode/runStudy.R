@@ -9,7 +9,7 @@ logMessage("LOG CREATED")
 
 # cohorts ----
 logMessage("Creating cohorts")
-source(here("hip", "cohorts", "instantiateCohorts.R"))
+source(here("cohorts", "instantiateCohorts.R"))
 
 # run ----
 logMessage("Running PhenotypeDiagnostics")
